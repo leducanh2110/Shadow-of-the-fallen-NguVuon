@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: EmberArcher
+  m_Controller: {fileID: 9100000, guid: de827babadc13fe48a4b60ac38c28694, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: d0d9c91d2e823fb4ca9589f0036143eb, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 0bd28d0b6d65b614aa3742d1c7bd84ec, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 636a6cca2637ff940b666fd4d860e3c7, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 09eff238df1cf3c45b04a59252e6fcc3, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 4570ddc3ef219554f827b8329fa1f5d8, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 0da9a88cb1ddf8d438d6ddd7a1ccbcb6, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 806dd7a0d0b9a9642a95943c4d822004, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: ca4a9dc6f5bf33b48a3d23138ab3d249, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: b6b5e7022f0b3474da0bbb89c81773fd, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: e7ae795108618724b84255ec17c6ea1c, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 410fd1f8460beb348aed3135a0462bd8, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 47547e112d36a8040b94480cc386dbf9, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 73d44eb0a3a9f334db3f7a01ce0e53d3, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 35e0ad039e32e8f4ab81c352d1951c35, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 765b73f88744dc140849c81f18e85cb0, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 711e134b21913bb4ca6c7c6e9639bb01, type: 2}

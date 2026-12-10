@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 481f8f9a2d2118e4ebd96ecb37a30c4e, type: 3}
+  m_Name: dual_blades
+  m_EditorClassIdentifier: Assembly-CSharp::ItemDefinition
+  id: dual_blades
+  displayName: Dual Blades
+  description: Paired short blades. Tap to chain four quick cuts at close range.
+  icon: {fileID: 21300000, guid: b127336b6813bb94ca29373b8f30ea01, type: 3}
+  category: 2
+  rarity: 1
+  stackLimit: 1
+  healing: 0
+  bonusHealth: 0
+  damageBonus: 0
+  speedBonus: 0
+  protectedItem: 0
+  combat: {fileID: 11400000, guid: 7a040eb5a85583a4f9cb59db991a8d8d, type: 2}

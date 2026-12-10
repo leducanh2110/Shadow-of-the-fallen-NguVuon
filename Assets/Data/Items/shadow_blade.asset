@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 481f8f9a2d2118e4ebd96ecb37a30c4e, type: 3}
+  m_Name: shadow_blade
+  m_EditorClassIdentifier: Assembly-CSharp::ItemDefinition
+  id: shadow_blade
+  displayName: Shadow Blade
+  description: Violet steel from the veiled reliquary.
+  icon: {fileID: 21300000, guid: af529d279e7d3d648ba271c0ac84adff, type: 3}
+  category: 2
+  rarity: 3
+  stackLimit: 1
+  healing: 0
+  bonusHealth: 0
+  damageBonus: 0.5
+  speedBonus: 0
+  protectedItem: 0

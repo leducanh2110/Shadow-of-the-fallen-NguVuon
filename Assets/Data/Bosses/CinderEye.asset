@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6813e1e871e5384e9771753d39cbf35, type: 3}
+  m_Name: CinderEye
+  m_EditorClassIdentifier: Assembly-CSharp::CinderEyeProfile
+  display: {fileID: 11400000, guid: da69bfbb494331d43bf856d89846eb57, type: 2}
+  maximumHealth: 650
+  fanDamage: 14
+  brandDamage: 22
+  rakeDamage: 26
+  movement: 1.2
+  fanTell: 0.85
+  brandTell: 0.95
+  rakeTell: 1
+  fanRecovery: 1.1
+  brandRecovery: 1.2
+  rakeRecovery: 1.4
+  brandRadius: 1.4
+  rakeLength: 8
+  rakeWidth: 1
+  boltSpeed: 6
+  boltLifetime: 1.5

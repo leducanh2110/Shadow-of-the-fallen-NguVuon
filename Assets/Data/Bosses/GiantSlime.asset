@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a0038fea985a64428f648d4c2ebd9fb, type: 3}
+  m_Name: GiantSlime
+  m_EditorClassIdentifier: Assembly-CSharp::BossProfile
+  bossName: GIANT SLIME
+  title: GUARDIAN OF THE CRYPT
+  slime: 1
+  thresholds:
+  - 0.5
+  phaseNames:
+  - STILLWATER
+  - FLOOD SURGE
+  movement: 1.52
+  windup: 0.84
+  recovery: 1.12
+  contactDamage: 10
+  primaryDamage: 20
+  chargeDamage: 25
+  waveDamage: 15
+  specialDamage: 30
+  warningTint: {r: 0.9254902, g: 0.6862745, b: 0.46666667, a: 1}
+  rageTint: {r: 0.42745098, g: 0.8980392, b: 0.8352941, a: 1}

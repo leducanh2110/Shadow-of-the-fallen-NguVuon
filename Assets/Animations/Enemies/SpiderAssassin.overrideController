@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: SpiderAssassin
+  m_Controller: {fileID: 9100000, guid: a36d5e0d454aec44885b749105faeaae, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 02a76f098ff22fc42b3f842041905c91, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: c880fcd5319fab940bcf20b4e041563b, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: fe8a66450cd19a14c9350364747ad7a8, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 6bfd001f803854e4b953f886934bd4da, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 60bb4d5f13a31ef488bd9bd6f21ea9ad, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 711dae7245ff66849ba5dacfc2e82ac2, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: f9bbd2d93e7e4e24a851c8a487ccb28f, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: f2ddce7443e13474ea9645b60af72a79, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: c3afca7c54bd75045b81e838f16de17a, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 9d10e1a8a61789e49945f8bd08c355db, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 42e6599a854e89c4e871b95457b82bb6, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: fb9639518036c7344887dd97049a3f45, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 0fe993afe2c26dd4f93075eac1a807ad, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 11d29b8435bb09a4285d4b49d08936ac, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 88c9bcab7904d2b43a46ae567634f291, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: a5cc43b7a4fdbe6478574fc78d98b341, type: 2}

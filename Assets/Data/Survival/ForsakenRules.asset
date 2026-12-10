@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64b96d2fca96b46428094f8693127415, type: 3}
+  m_Name: ForsakenRules
+  m_EditorClassIdentifier: Assembly-CSharp::SurvivalDefinition
+  enemies:
+  - prefab: {fileID: 6856492441837964801, guid: e4cebec024befad418a9651a65ae0122, type: 3}
+    unlockWave: 1
+    cost: 1
+    score: 10
+  - prefab: {fileID: 3493444340057494340, guid: f23fe323d2fb36e4898a8aee07eda250, type: 3}
+    unlockWave: 2
+    cost: 1
+    score: 15
+  - prefab: {fileID: 4334645356978028097, guid: aa167995fe3ed1b4297e7e8a7ed937d9, type: 3}
+    unlockWave: 3
+    cost: 2
+    score: 20
+  - prefab: {fileID: 3794008542831043544, guid: 3ffaaf54892c9af42a7a3317a2118ddb, type: 3}
+    unlockWave: 4
+    cost: 2
+    score: 25
+  - prefab: {fileID: 8337685554628516521, guid: d99e39787b4662142abad5dec9e3dff1, type: 3}
+    unlockWave: 6
+    cost: 2
+    score: 25
+  - prefab: {fileID: 7908170961235704716, guid: 8afb1a9765b15524fb64e625a8a09162, type: 3}
+    unlockWave: 7
+    cost: 2
+    score: 25
+  - prefab: {fileID: 8976322360075449025, guid: 06b99e8b2062db34c8015a4e5bcccc8e, type: 3}
+    unlockWave: 8
+    cost: 3
+    score: 30
+  guardians:
+  - {fileID: 1029942644873272194, guid: f795dabbb426e8f419be7f7a826c8f6a, type: 3}
+  - {fileID: 6959801897054941139, guid: 592fecac857942341943cd8727604063, type: 3}
+  warning: {fileID: 21300000, guid: 3bb9c8fbe00b297489730f2220a1ec51, type: 3}
+  eliteMark: {fileID: 1409989035, guid: 5cbb88349f0344e43a501ede4d0dfdaa, type: 3}
+  maximumConcurrent: 8
+  maximumBatch: 2
+  maximumBudget: 24
+  preparation: 4
+  warningSeconds: 1.05
+  spawnInterval: 1.25

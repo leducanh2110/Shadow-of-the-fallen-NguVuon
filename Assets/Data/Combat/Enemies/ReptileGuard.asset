@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cffcbaeedd36d834eabc8eb7b64da9ea, type: 3}
+  m_Name: ReptileGuard
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyProfile
+  species: 3
+  maximumHealth: 70
+  warningTint: {r: 0.9647059, g: 0.5137255, b: 0.43529412, a: 1}
+  windupCue: {fileID: 8300000, guid: a9015f0831a869e4aba9aff8e5baf328, type: 3}
+  attackCue: {fileID: 8300000, guid: a9015f0831a869e4aba9aff8e5baf328, type: 3}
+  cuePitch: 0.9
+  damage: 12
+  moveSpeed: 1.1
+  detectionRange: 6
+  attackRange: 1.05
+  cooldown: 1.9
+  leash: 8
+  patrolRadius: 1.35
+  windup: 0.65
+  attackDuration: 0.18
+  recovery: 0.8
+  dashSpeed: 1.1
+  retreatDuration: 0.44
+  knockback: 2
+  hurtDuration: 0.16
+  preferredDistance: 3
+  projectileSpeed: 7
+  projectileLifetime: 1.1

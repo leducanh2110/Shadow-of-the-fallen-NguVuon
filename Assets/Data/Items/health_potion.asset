@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 481f8f9a2d2118e4ebd96ecb37a30c4e, type: 3}
+  m_Name: health_potion
+  m_EditorClassIdentifier: Assembly-CSharp::ItemDefinition
+  id: health_potion
+  displayName: Health Potion
+  description: A small dose of ward tincture.
+  icon: {fileID: 21300000, guid: 3f2be676352a07d4090cc95e67f036de, type: 3}
+  category: 1
+  rarity: 0
+  stackLimit: 5
+  healing: 30
+  bonusHealth: 0
+  damageBonus: 0
+  speedBonus: 0
+  protectedItem: 0

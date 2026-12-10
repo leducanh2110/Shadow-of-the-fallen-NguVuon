@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d23c20737365bac40a4404f102144f54, type: 3}
+  m_Name: Gauntlet
+  m_EditorClassIdentifier: Assembly-CSharp::BossRushDefinition
+  guardians:
+  - {fileID: 6850296024718241609, guid: f795dabbb426e8f419be7f7a826c8f6a, type: 3}
+  - {fileID: 5816744418640857997, guid: 592fecac857942341943cd8727604063, type: 3}
+  - {fileID: 6032858425242175907, guid: 6fcf104683a5939409fd9412dcb0d0ee, type: 3}
+  warning: {fileID: 21300000, guid: 3bb9c8fbe00b297489730f2220a1ec51, type: 3}
+  preparation: 3
+  intro: 1.6
+  clearDelay: 0.7
+  recovery: 25
+  ruleset: gauntlet-v1

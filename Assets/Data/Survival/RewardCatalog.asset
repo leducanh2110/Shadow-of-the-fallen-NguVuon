@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d834c4455344b8438cca9436e29767a, type: 3}
+  m_Name: RewardCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::SurvivalRewardCatalog
+  entries:
+  - id: vitality
+    title: VITALITY
+    description: 'Max HP +10.
+
+      Restore 10 HP.
+
+      Limit 10.'
+    kind: 0
+    value: 10
+    stackLimit: 10
+    icon: {fileID: 21300000, guid: 44646889a2cc4704f907613c1dd75510, type: 3}
+  - id: mending
+    title: MENDING
+    description: 'Restore 35 HP.
+
+      Repeatable.'
+    kind: 1
+    value: 35
+    stackLimit: 0
+    icon: {fileID: 21300000, guid: b4642f62eed34334cb4ad23ef370a068, type: 3}
+  - id: force
+    title: FORCE
+    description: 'Base damage +8%.
+
+      Limit 10.'
+    kind: 2
+    value: 0.08
+    stackLimit: 10
+    icon: {fileID: 21300000, guid: 029dbe79ed237ce48ac639b2305f4036, type: 3}
+  - id: swift_edge
+    title: SWIFT EDGE
+    description: 'Attack speed +5%.
+
+      Limit 6.'
+    kind: 3
+    value: 0.05
+    stackLimit: 6
+    icon: {fileID: 21300000, guid: 029dbe79ed237ce48ac639b2305f4036, type: 3}
+  - id: light_feet
+    title: LIGHT FEET
+    description: 'Movement +4%.
+
+      Limit 6.'
+    kind: 4
+    value: 0.04
+    stackLimit: 6
+    icon: {fileID: 21300000, guid: 4cf5f50c7c518cd43918e4b248b668d2, type: 3}
+  - id: quick_roll
+    title: QUICK ROLL
+    description: 'Roll cooldown -5%.
+
+      Limit 6; min .4s.'
+    kind: 5
+    value: 0.05
+    stackLimit: 6
+    icon: {fileID: 21300000, guid: 4cf5f50c7c518cd43918e4b248b668d2, type: 3}
+  - id: field_tonic
+    title: FIELD TONIC
+    description: 'Potion +1.
+
+      If full: heal 35.'
+    kind: 6
+    value: 1
+    stackLimit: 0
+    icon: {fileID: 21300000, guid: ff7a69cff4f511149b086ffd1d1814f3, type: 3}
+  - id: opening_ward
+    title: OPENING WARD
+    description: 'Protection for 3s
+
+      at next wave start.
+
+      Does not stack.'
+    kind: 7
+    value: 3
+    stackLimit: 0
+    icon: {fileID: 21300000, guid: 44646889a2cc4704f907613c1dd75510, type: 3}

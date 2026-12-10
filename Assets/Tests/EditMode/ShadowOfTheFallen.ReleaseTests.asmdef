@@ -1,0 +1,6 @@
+{
+  "name": "ShadowOfTheFallen.ReleaseTests",
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false
+}

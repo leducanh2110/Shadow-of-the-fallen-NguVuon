@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0766f6760d7a584489f6562f60da20c5, type: 3}
+  m_Name: FrontendArtwork
+  m_EditorClassIdentifier: Assembly-CSharp::FrontendArtwork
+  adventure: {fileID: 21300000, guid: 4d2eb9d2f71126442aaee517d72053c9, type: 3}
+  survival: {fileID: 21300000, guid: 6d0efc60831bcc448a1dc7aba26116ec, type: 3}
+  bossRush: {fileID: 21300000, guid: c75d25c58dbe6b445b4e0a768f6fdccb, type: 3}
+  combo: {fileID: 21300000, guid: 029dbe79ed237ce48ac639b2305f4036, type: 3}
+  roll: {fileID: 21300000, guid: 4cf5f50c7c518cd43918e4b248b668d2, type: 3}
+  heal: {fileID: 21300000, guid: b4642f62eed34334cb4ad23ef370a068, type: 3}
+  satchel: {fileID: 21300000, guid: ff7a69cff4f511149b086ffd1d1814f3, type: 3}
+  guardian: {fileID: 21300000, guid: 44646889a2cc4704f907613c1dd75510, type: 3}

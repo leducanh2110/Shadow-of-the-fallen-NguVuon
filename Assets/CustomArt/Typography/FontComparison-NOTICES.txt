@@ -1,0 +1,25 @@
+Typography audition sources, accessed 2026-12-09
+
+m5x7 by Daniel Linssen
+https://managore.itch.io/m5x7
+Author terms: "free to use but attribution appreciated"
+Asset license: Creative Commons Zero v1.0 Universal.
+The complete CC0 legal text is included in PixelOperator-LICENSE.txt.
+
+m6x11 by Daniel Linssen
+https://managore.itch.io/m6x11
+Author terms: "free to use with attribution"
+Credit: m6x11 font by Daniel Linssen.
+Use native sizes 16, 32, 48 etc. Comparison only; not referenced by release UI.
+
+Galmuri11 by quiple
+https://github.com/quiple/galmuri
+Full SIL OFL 1.1 notice: Galmuri-OFL.txt.
+
+Pixel Operator by Jayvee Enaguas
+https://www.dafont.com/pixel-operator.font
+Full CC0 distribution notice: PixelOperator-LICENSE.txt.
+
+Tiny5 by Stefan Schmidt / Tiny5 Project Authors
+https://github.com/Gissio/font_Tiny5
+Full SIL OFL 1.1 notice: Tiny5-OFL.txt.

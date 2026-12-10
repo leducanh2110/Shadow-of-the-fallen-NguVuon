@@ -1,0 +1,176 @@
+# Minimal Unity source repository. Unlisted root files remain local.
+/*
+!/.gitignore
+!/README.md
+!/ATTRIBUTION.md
+!/Assets/
+!/Packages/
+!/ProjectSettings/
+
+# Generated/private files, including any created inside an allowed root.
+**/[Ll]ibrary/
+**/[Tt]emp/
+**/[Oo]bj/
+**/[Ll]ogs/
+**/UserSettings/
+**/MemoryCaptures/
+**/[Bb]uilds/
+**/Submission/
+**/.vs/
+**/.idea/
+**/.vscode/
+**/.codex/
+**/.agents/
+**/.aws/
+**/node_modules/
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.opendb
+*.VC.db
+*.pdb
+*.mdb
+*.zip
+*.7z
+*.rar
+*.unitypackage
+*.tar
+*.gz
+*.tmp
+*.temp
+*.bak
+*~
+*.log
+TestResults*.xml
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+credentials.json
+service-account*.json
+.mcp.json
+mcp.json
+mcp_config.json
+codex*.json
+**/Saves/
+**/Records/
+**/QAResults/
+**/TestResults/
+
+# Existing assets outside the verified scene/Resources/settings/test dependency closure.
+# Files stay on disk. Keep .meta paired with every included asset.
+/Assets/Ninja Adventure/Actor/
+/Assets/Ninja Adventure/Actor.meta
+/Assets/Ninja Adventure/Audio/
+/Assets/Ninja Adventure/Audio.meta
+/Assets/Ninja Adventure/Backgrounds/
+/Assets/Ninja Adventure/Backgrounds.meta
+/Assets/Ninja Adventure/FX/
+/Assets/Ninja Adventure/FX.meta
+/Assets/Ninja Adventure/Items/
+/Assets/Ninja Adventure/Items.meta
+/Assets/Ninja Adventure/Ui/
+/Assets/Ninja Adventure/Ui.meta
+/Assets/Prototype/Fonts/
+/Assets/Prototype/Fonts.meta
+/Assets/Settings/Scenes/
+/Assets/Settings/Scenes.meta
+/Assets/Tests/Editor/
+/Assets/Tests/Editor.meta
+/Assets/Tests/PlayMode/
+/Assets/Tests/PlayMode.meta
+/Assets/CustomArt/Typography/Atlases/Cinzel.asset
+/Assets/CustomArt/Typography/Atlases/Cinzel.asset.meta
+/Assets/CustomArt/Typography/Atlases/Galmuri11.asset
+/Assets/CustomArt/Typography/Atlases/Galmuri11.asset.meta
+/Assets/CustomArt/Typography/Atlases/Galmuri11UI8.asset
+/Assets/CustomArt/Typography/Atlases/Galmuri11UI8.asset.meta
+/Assets/CustomArt/Typography/Atlases/Inter.asset
+/Assets/CustomArt/Typography/Atlases/Inter.asset.meta
+/Assets/CustomArt/Typography/Atlases/PixelOperator.asset
+/Assets/CustomArt/Typography/Atlases/PixelOperator.asset.meta
+/Assets/CustomArt/Typography/Atlases/PixelOperator8UI.asset
+/Assets/CustomArt/Typography/Atlases/PixelOperator8UI.asset.meta
+/Assets/CustomArt/Typography/Atlases/Silkscreen.asset
+/Assets/CustomArt/Typography/Atlases/Silkscreen.asset.meta
+/Assets/CustomArt/Typography/Atlases/m5x7.asset
+/Assets/CustomArt/Typography/Atlases/m5x7.asset.meta
+/Assets/CustomArt/Typography/Atlases/m6x11.asset
+/Assets/CustomArt/Typography/Atlases/m6x11.asset.meta
+/Assets/CustomArt/Typography/Atlases/m6x11UI.asset
+/Assets/CustomArt/Typography/Atlases/m6x11UI.asset.meta
+/Assets/CustomArt/Typography/Cinzel.ttf
+/Assets/CustomArt/Typography/Cinzel.ttf.meta
+/Assets/CustomArt/Typography/Galmuri11.ttf
+/Assets/CustomArt/Typography/Galmuri11.ttf.meta
+/Assets/CustomArt/Typography/Inter.ttf
+/Assets/CustomArt/Typography/Inter.ttf.meta
+/Assets/CustomArt/Typography/PixelOperator.ttf
+/Assets/CustomArt/Typography/PixelOperator.ttf.meta
+/Assets/CustomArt/Typography/Shaders/TMP_SDF-Mobile.shader
+/Assets/CustomArt/Typography/Shaders/TMP_SDF-Mobile.shader.meta
+/Assets/CustomArt/Typography/Shaders/TMPro_Properties.cginc
+/Assets/CustomArt/Typography/Shaders/TMPro_Properties.cginc.meta
+/Assets/CustomArt/Typography/Silkscreen.ttf
+/Assets/CustomArt/Typography/Silkscreen.ttf.meta
+/Assets/CustomArt/UI/ShrineHudPlate.png
+/Assets/CustomArt/UI/ShrineHudPlate.png.meta
+/Assets/CustomArt/UI/WardMeter.png
+/Assets/CustomArt/UI/WardMeter.png.meta
+/Assets/Font/PixelOperator-Bold.ttf
+/Assets/Font/PixelOperator-Bold.ttf.meta
+/Assets/Font/PixelOperator.ttf
+/Assets/Font/PixelOperator.ttf.meta
+/Assets/Font/PixelOperator8-Bold.ttf
+/Assets/Font/PixelOperator8-Bold.ttf.meta
+/Assets/Font/PixelOperator8.ttf
+/Assets/Font/PixelOperator8.ttf.meta
+/Assets/Font/PixelOperatorHB.ttf
+/Assets/Font/PixelOperatorHB.ttf.meta
+/Assets/Font/PixelOperatorHB8.ttf
+/Assets/Font/PixelOperatorHB8.ttf.meta
+/Assets/Font/PixelOperatorHBSC.ttf
+/Assets/Font/PixelOperatorHBSC.ttf.meta
+/Assets/Font/PixelOperatorMono-Bold.ttf
+/Assets/Font/PixelOperatorMono-Bold.ttf.meta
+/Assets/Font/PixelOperatorMono.ttf
+/Assets/Font/PixelOperatorMono.ttf.meta
+/Assets/Font/PixelOperatorMono8-Bold.ttf
+/Assets/Font/PixelOperatorMono8-Bold.ttf.meta
+/Assets/Font/PixelOperatorMono8.ttf
+/Assets/Font/PixelOperatorMono8.ttf.meta
+/Assets/Font/PixelOperatorMonoHB.ttf
+/Assets/Font/PixelOperatorMonoHB.ttf.meta
+/Assets/Font/PixelOperatorMonoHB8.ttf
+/Assets/Font/PixelOperatorMonoHB8.ttf.meta
+/Assets/Font/PixelOperatorSC-Bold.ttf
+/Assets/Font/PixelOperatorSC-Bold.ttf.meta
+/Assets/Font/PixelOperatorSC.ttf
+/Assets/Font/PixelOperatorSC.ttf.meta
+/Assets/Font/m6x11.ttf
+/Assets/Font/m6x11.ttf.meta
+/Assets/Ninja Adventure/Palette.png
+/Assets/Ninja Adventure/Palette.png.meta
+/Assets/Prototype/Art/Actors/NinjaGreen/Climb.png
+/Assets/Prototype/Art/Actors/NinjaGreen/Climb.png.meta
+/Assets/Prototype/Art/Actors/NinjaGreen/Item.png
+/Assets/Prototype/Art/Actors/NinjaGreen/Item.png.meta
+/Assets/Prototype/Art/Actors/NinjaGreen/Jump.png
+/Assets/Prototype/Art/Actors/NinjaGreen/Jump.png.meta
+/Assets/Prototype/Art/Actors/NinjaGreen/Pickup.png
+/Assets/Prototype/Art/Actors/NinjaGreen/Pickup.png.meta
+/Assets/Prototype/Art/Actors/NinjaGreen/Push.png
+/Assets/Prototype/Art/Actors/NinjaGreen/Push.png.meta
+/Assets/Prototype/Art/Actors/NinjaGreen/Swim.png
+/Assets/Prototype/Art/Actors/NinjaGreen/Swim.png.meta
+/Assets/Settings/Lit2DSceneTemplate.scenetemplate
+/Assets/Settings/Lit2DSceneTemplate.scenetemplate.meta

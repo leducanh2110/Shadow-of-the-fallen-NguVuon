@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a0038fea985a64428f648d4c2ebd9fb, type: 3}
+  m_Name: CinderEyeDisplay
+  m_EditorClassIdentifier: Assembly-CSharp::BossProfile
+  bossName: CINDER EYE
+  title: THE LAST EMBER
+  slime: 0
+  thresholds:
+  - 0.65
+  - 0.3
+  phaseNames:
+  - EMBER WATCH
+  - BRANDED EARTH
+  - LAST PYRE
+  movement: 1.55
+  windup: 0.78
+  recovery: 1
+  contactDamage: 10
+  primaryDamage: 20
+  chargeDamage: 25
+  waveDamage: 15
+  specialDamage: 30
+  warningTint: {r: 0.9607843, g: 0.63529414, b: 0.37254903, a: 1}
+  rageTint: {r: 0.9254902, g: 0.3882353, b: 0.40784314, a: 1}
