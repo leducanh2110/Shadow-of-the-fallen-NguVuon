@@ -14,7 +14,6 @@ public sealed partial class RunMenus
         var emblem = Box(plate, "Warden Seal", new Vector2(19, 19), new Vector2(-54, 56), Color.white);
         emblem.GetComponent<Image>().sprite = crest;
         TextAt(plate, "Wordmark", new Vector2(119, 40), new Vector2(12, 55), 16, Bone, UiTextRole.Title).text = "Shadow of\nthe Fallen";
-        TextAt(plate, "Edition", new Vector2(130, 10), new Vector2(0, 29), 8, Gold).text = "EXPANDED EDITION";
         ButtonAt("Play", -77, 9, 118, Modes, true, 17, true);
         bool valid = false;
         for (int i = 0; i < SaveSlots.Count; i++) { SaveSlots.Read(i, items, out var file); valid |= file != null; }

@@ -67,6 +67,7 @@ public sealed partial class RunMenus : MonoBehaviour
         {
             if (openNewSlots) { openNewSlots = false; selectedMode=GameModeId.Adventure;DifficultyPage(); }
             else Home();
+            BeginStartupIntro();
         }
         else
         {
