@@ -500,6 +500,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InventoryScreen
   panelArt: {fileID: 21300000, guid: c9bb6aafc7969c44eb9842787d613158, type: 3}
   slotArt: {fileID: 21300000, guid: 9ca5a0ef024dbd949a154fe6f24ef96a, type: 3}
+  clickSfx: {fileID: 8300000, guid: 7bab0c917983ec04e81333a0638f5d52, type: 3}
 --- !u!114 &2790984685419159938
 MonoBehaviour:
   m_ObjectHideFlags: 0

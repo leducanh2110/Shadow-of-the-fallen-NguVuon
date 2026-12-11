@@ -35,6 +35,7 @@ public sealed partial class RunMenus
 
     private void Modes()
     {
+        if (view != "modes") modeCardArmed = GameLaunchRequest.IsAvailable(selectedMode);
         Page("modes", "CHOOSE YOUR PATH", titleArt, () => HomeFocus("Play"));
         var art = FrontendArtwork.Current;
         ModeCard(GameModeId.Adventure, -98, "Adventure", art != null ? art.adventure : null,
@@ -65,7 +66,17 @@ public sealed partial class RunMenus
         TextAt(card, "Characteristics", new Vector2(88, 12), new Vector2(0, -36), 8, Gold).text = details;
         var status = Box(card, "Availability", new Vector2(84, 11), new Vector2(0, -49), new Color32(20, 22, 34, 255));
         TextAt(status, "Status", new Vector2(82, 11), Vector2.zero, 8, available ? Teal : new Color32(182, 176, 185, 255)).text = available ? (selectedMode == mode ? "SELECTED" : "AVAILABLE") : "COMING SOON";
-        WireButton(card, () => { selectedMode = mode; Modes(); }, available, selectedMode == mode);
+        WireButton(card, () =>
+        {
+            if (modeCardArmed && selectedMode == mode)
+            {
+                StartSelectedMode();
+                return;
+            }
+            selectedMode = mode;
+            modeCardArmed = true;
+            Modes();
+        }, available, selectedMode == mode);
     }
 
     private void Guide(Action finish) => GuidePage(finish, 0);

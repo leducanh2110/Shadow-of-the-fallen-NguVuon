@@ -162,8 +162,11 @@ public sealed partial class RunMenus
                 heroImage.sprite = introStrike[Mathf.Min(introStrike.Length - 1, (int)((t - 3.3f) * 10))];
             else heroImage.sprite = introHero;
             float glint = Mathf.Clamp01(1 - Mathf.Abs(t - 3.55f) / .18f);
+            glint = glint * glint * (3f - 2f * glint);
             slash.sizeDelta = new Vector2(Mathf.Round(34 * glint), 1);
-            slash.GetComponent<Image>().color = new Color(.73f, 1, .91f, GameOptions.Current.reduceFlashes ? 0 : glint * .7f);
+            // Keep the sword accent atmospheric instead of a near-white flash.
+            slash.GetComponent<Image>().color = new Color(.2f, .42f, .38f,
+                GameOptions.Current.reduceFlashes ? 0 : glint * .32f);
             if (!sounded && t >= 3.35f) { sounded = true; if (introSlash != null) menuAudio.PlayOneShot(introSlash, GameOptions.Sfx(.18f)); }
             titleGroup.alpha = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(3.8f, 4.7f, t));
             titleRoot.anchoredPosition = new Vector2(0, Mathf.Round(Mathf.Lerp(17, 20, titleGroup.alpha)));

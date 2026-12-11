@@ -61,8 +61,18 @@ public sealed partial class GameSession : MonoBehaviour
 
     private void Bind(Scene scene, LoadSceneMode mode)
     {
+        bool revealMenuScene = RunMenus.ConsumePendingMenuSceneReveal();
+        if (revealMenuScene)
+        {
+            veil.alpha = 1f;
+            AudioListener.volume = 0f;
+        }
         if (health != null) health.Died -= OnDeath;
-        if(BindMode(scene)) return;
+        if(BindMode(scene))
+        {
+            if (revealMenuScene) StartCoroutine(Fade(0f, 0.42f, 0f, GameOptions.Master));
+            return;
+        }
         var actor = GameObject.FindWithTag("Player");
         if (actor == null || !actor.TryGetComponent(out player)) { health = null; player = null; return; }
         DungeonName = RunMenus.DungeonTitle(scene.name);
@@ -110,6 +120,7 @@ public sealed partial class GameSession : MonoBehaviour
             outcome = 2;
             Time.timeScale = 0;
         }
+        if (revealMenuScene) StartCoroutine(Fade(0f, 0.42f, 0f, GameOptions.Master));
     }
 
     public RunSnapshot Capture()

@@ -195,14 +195,28 @@ public sealed class PlayerCombat : MonoBehaviour
         bufferedUntil = float.NegativeInfinity;
         hitTargets.Clear();
         if (index == 0)
-            actionDirection = movement.FacingDirection;
+        {
+            Vector2 moveDirection = movement.Movement;
+            actionDirection = moveDirection.sqrMagnitude > 0.0001f
+                ? moveDirection.normalized
+                : movement.FacingDirection;
+        }
         Enter(Mode.Attack, (activeWeapon != null ? activeWeapon.combo[index].duration : combo[index].duration)/AttackSpeed);
         // Reused directional clip restarts at the start of every combo hit.
         animator.Play("Base Layer.Attack_" + DirectionName(actionDirection), 0, 0f);
         if (katana != null)
         {
             katana.localPosition = (Vector3)(actionDirection * 0.65f) + Vector3.up * 0.3f;
-            katana.localRotation = Quaternion.Euler(0f, 0f, Vector2.SignedAngle(Vector2.up, actionDirection));
+            // The in-hand weapon sprites are authored blade-down, so rotate
+            // from down to the attack direction (not from up).
+            float weaponAngle = Vector2.SignedAngle(Vector2.down, actionDirection);
+            katana.localRotation = Quaternion.Euler(0f, 0f, weaponAngle);
+            if (offhand != null)
+            {
+                offhand.transform.localPosition = PresentationFx.Snap(actionDirection * 0.45f +
+                    Vector2.Perpendicular(actionDirection) * 0.28f + Vector2.up * 0.3f);
+                offhand.transform.localRotation = Quaternion.Euler(0f, 0f, weaponAngle);
+            }
         }
         PresentationFx.Cue(activeWeapon != null && activeWeapon.swing != null ? activeWeapon.swing : swingSound, body.position, index == ComboCount - 1 ? 0.83f : 0.63f,
             activeWeapon != null ? activeWeapon.pitch : inventory?.Weapon?.Id == "shadow_blade" ? 0.86f : 1.06f - index * 0.075f);
@@ -220,14 +234,15 @@ public sealed class PlayerCombat : MonoBehaviour
         if (activeWeapon != null && katana != null)
         {
             float extension = activeWeapon.motion == WeaponProfile.Motion.Thrust ? Mathf.Sin(Mathf.Clamp01(phase) * Mathf.PI) * (StrikeReach - 0.8f) : 0;
-            float arc = activeWeapon.motion == WeaponProfile.Motion.Sweep ? Mathf.Lerp(-65,65,Mathf.Clamp01(phase / end)) :
+            float arc = activeWeapon.motion == WeaponProfile.Motion.Sweep ? Mathf.Lerp(-65,65,Mathf.InverseLerp(start, end, phase)) :
                 activeWeapon.motion == WeaponProfile.Motion.Paired ? Mathf.Lerp(-35,35,Mathf.Clamp01(phase / end)) * (strikeIndex%2==0?1:-1) : 0;
             katana.localPosition = PresentationFx.Snap(actionDirection * (0.65f+extension) + Vector2.up*0.3f);
-            katana.localRotation = Quaternion.Euler(0,0,Vector2.SignedAngle(Vector2.up,actionDirection)+arc);
+            float weaponAngle = Vector2.SignedAngle(Vector2.down, actionDirection);
+            katana.localRotation = Quaternion.Euler(0,0,weaponAngle+arc);
             if(offhand != null && offhand.gameObject.activeSelf)
             {
                 offhand.transform.localPosition=PresentationFx.Snap(actionDirection*.45f+Vector2.Perpendicular(actionDirection)*.28f+Vector2.up*.3f);
-                offhand.transform.localRotation=Quaternion.Euler(0,0,Vector2.SignedAngle(Vector2.up,actionDirection)-arc);
+                offhand.transform.localRotation=Quaternion.Euler(0,0,weaponAngle-arc);
             }
         }
         if (attackAction.WasPressedThisFrame() && strikeIndex + 1 < ComboCount)
@@ -339,9 +354,15 @@ public sealed class PlayerCombat : MonoBehaviour
         body.linearVelocity = Vector2.zero;
     }
 
-    private static string DirectionName(Vector2 direction) =>
-        direction == Vector2.up ? "Up" : direction == Vector2.left ? "Left" :
-        direction == Vector2.right ? "Right" : "Down";
+    private static string DirectionName(Vector2 direction)
+    {
+        // The current character sheet has cardinal attack clips only. Use the
+        // dominant axis for the body pose; the weapon, slash and hitbox retain
+        // the full eight-way direction.
+        if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y))
+            return direction.x < 0f ? "Left" : "Right";
+        return direction.y > 0f ? "Up" : "Down";
+    }
 
     private Color WeaponTint() => activeWeapon != null ? activeWeapon.tint : inventory?.Weapon?.Id switch
     {

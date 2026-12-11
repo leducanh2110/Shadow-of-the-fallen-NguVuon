@@ -12,6 +12,7 @@ public sealed class InventoryScreen : MonoBehaviour
     [SerializeField] private Sprite panelArt;
     [SerializeField] private Sprite slotArt;
     [SerializeField] private Sprite coinArt, satchelArt;
+    [SerializeField] private AudioClip clickSfx;
     private static readonly Color Ink = new Color32(25, 25, 39, 245);
     private static readonly Color Paper = new Color32(243, 222, 176, 255);
     private static readonly Color Teal = new Color32(120, 223, 194, 255);
@@ -21,6 +22,7 @@ public sealed class InventoryScreen : MonoBehaviour
     public bool IsOpen => modalOwner == this;
 
     private PlayerInventory inventory;
+    private AudioSource menuAudio;
     private PlayerCombat combat;
     private BossHud bossHud;
     private PlayerInteraction interaction;
@@ -56,6 +58,8 @@ public sealed class InventoryScreen : MonoBehaviour
     private void Start()
     {
         inventory = GetComponent<PlayerInventory>();
+        menuAudio = gameObject.AddComponent<AudioSource>();
+        menuAudio.playOnAwake = false;
         combat = GetComponent<PlayerCombat>();
         bossHud = FindFirstObjectByType<BossHud>();
         interaction = GetComponent<PlayerInteraction>();
@@ -99,8 +103,8 @@ public sealed class InventoryScreen : MonoBehaviour
                     kb.upArrowKey.wasPressedThisFrame || kb.wKey.wasPressedThisFrame ? -5 :
                     kb.downArrowKey.wasPressedThisFrame || kb.sKey.wasPressedThisFrame ? 5 : 0;
                 if (delta != 0) Select((selected + delta + PlayerInventory.Capacity) % PlayerInventory.Capacity);
-                if (kb.enterKey.wasPressedThisFrame) inventory.Act(selected);
-                if (kb.xKey.wasPressedThisFrame) inventory.Drop(selected);
+                if (kb.enterKey.wasPressedThisFrame && actionButton.interactable) actionButton.onClick.Invoke();
+                if (kb.xKey.wasPressedThisFrame && dropButton.interactable) dropButton.onClick.Invoke();
             }
             else if (!BlocksWorld && kb.qKey.wasPressedThisFrame) inventory.QuickHeal();
         }
@@ -295,7 +299,7 @@ public sealed class InventoryScreen : MonoBehaviour
             cell.raycastTarget = true;
             button.targetGraphic = cell;
             button.navigation = new Navigation { mode = Navigation.Mode.None };
-            button.onClick.AddListener(() => Select(index));
+            button.onClick.AddListener(() => { PlayClick(); Select(index); });
             icons[i] = ImageAt(cell.rectTransform, "Icon", Center, new Vector2(14, 14), Vector2.up, null, Color.white);
             counts[i] = Label(cell.rectTransform, "Count", new Vector2(16, 10), new Vector2(2, -5), 7, Paper, UiTextRole.Number);
             counts[i].alignment = TextAlignmentOptions.MidlineRight;
@@ -337,10 +341,16 @@ public sealed class InventoryScreen : MonoBehaviour
         var button = field.gameObject.AddComponent<Button>();
         button.targetGraphic = field;
         button.navigation = new Navigation { mode = Navigation.Mode.None };
-        button.onClick.AddListener(onClick);
+        button.onClick.AddListener(() => { PlayClick(); onClick?.Invoke(); });
         label = Label(field.rectTransform, "Label", size, Vector2.zero, 8, Paper, UiTextRole.Interface);
         label.text = value;
         return button;
+    }
+
+    private void PlayClick()
+    {
+        if (clickSfx != null && menuAudio != null)
+            menuAudio.PlayOneShot(clickSfx, GameOptions.Sfx(0.24f));
     }
 
     private static Vector2 Center => Vector2.one * 0.5f;

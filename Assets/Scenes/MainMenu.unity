@@ -396,7 +396,8 @@ MonoBehaviour:
   defeatArt: {fileID: 21300000, guid: 37e35514ddce549439447f33592b9f66, type: 3}
   victoryArt: {fileID: 21300000, guid: 6119c0564f7b0ed4993ef636bbe97aa0, type: 3}
   crest: {fileID: 21300000, guid: ded643642c71252479502e88c0b64f69, type: 3}
-  click: {fileID: 8300000, guid: fd5db1d1314f78141b87d81eadf1b1a9, type: 3}
+  click: {fileID: 8300000, guid: 7bab0c917983ec04e81333a0638f5d52, type: 3}
+  hover: {fileID: 8300000, guid: fd5db1d1314f78141b87d81eadf1b1a9, type: 3}
   catalog:
   - {fileID: 11400000, guid: de63813d6ff45ca49af5992934f6f587, type: 2}
   - {fileID: 11400000, guid: 8b9cd069b97385b40b68170ce53f48db, type: 2}

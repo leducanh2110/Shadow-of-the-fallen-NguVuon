@@ -15,6 +15,7 @@ public sealed partial class RunMenus : MonoBehaviour
     [SerializeField] private bool titleScene;
     [SerializeField] private Sprite titleArt, defeatArt, victoryArt, crest;
     [SerializeField] private AudioClip click;
+    [SerializeField] private AudioClip hover;
     [SerializeField] private ItemDefinition[] catalog;
     private readonly Dictionary<string, ItemDefinition> items = new Dictionary<string, ItemDefinition>();
     private readonly List<Button> choices = new List<Button>();
@@ -31,6 +32,7 @@ public sealed partial class RunMenus : MonoBehaviour
     private string hudNotice;
     private GameSession session;
     private AudioSource menuAudio;
+    private CanvasGroup pageTransitionVeil;
     private GameOptions draft;
     private Action back;
     private string view;
@@ -41,6 +43,15 @@ public sealed partial class RunMenus : MonoBehaviour
     private Action guideReturn;
     private int guideTab;
     private GameModeId selectedMode = GameModeId.Adventure;
+    private bool modeCardArmed;
+    private static bool pendingMenuSceneReveal;
+
+    internal static bool ConsumePendingMenuSceneReveal()
+    {
+        bool pending = pendingMenuSceneReveal;
+        pendingMenuSceneReveal = false;
+        return pending;
+    }
 
     private void Start()
     {
@@ -61,6 +72,22 @@ public sealed partial class RunMenus : MonoBehaviour
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(320, 180);
         scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+        var veilObject = new GameObject("Dark Page Transition", typeof(RectTransform), typeof(Canvas), typeof(CanvasGroup), typeof(Image));
+        veilObject.transform.SetParent(root, false);
+        var veilRect = (RectTransform)veilObject.transform;
+        veilRect.anchorMin = Vector2.zero;
+        veilRect.anchorMax = Vector2.one;
+        veilRect.offsetMin = veilRect.offsetMax = Vector2.zero;
+        var veilCanvas = veilObject.GetComponent<Canvas>();
+        veilCanvas.overrideSorting = true;
+        veilCanvas.sortingOrder = canvas.sortingOrder + 1;
+        var veilImage = veilObject.GetComponent<Image>();
+        veilImage.color = new Color32(13, 12, 22, 250);
+        veilImage.raycastTarget = false;
+        pageTransitionVeil = veilObject.GetComponent<CanvasGroup>();
+        pageTransitionVeil.alpha = 0f;
+        pageTransitionVeil.blocksRaycasts = false;
+        pageTransitionVeil.interactable = false;
         EnsureEvents();
         GameOptions.ApplyRuntime(titleScene);
         if (titleScene)
@@ -113,6 +140,7 @@ public sealed partial class RunMenus : MonoBehaviour
     private void PauseFromHud()
     {
         if (!CanPauseFromHud) return;
+        Feedback(0.24f);
         session.SetPaused(true);
         Pause();
         pauseButton.gameObject.SetActive(false);
@@ -173,7 +201,8 @@ public sealed partial class RunMenus : MonoBehaviour
             }
         }
 
-        if (reveal != null) reveal.alpha = Mathf.MoveTowards(reveal.alpha, 1, Time.unscaledDeltaTime * 8);
+        if (pageTransitionVeil != null && pageTransitionVeil.alpha > 0f)
+            pageTransitionVeil.alpha = Mathf.MoveTowards(pageTransitionVeil.alpha, 0f, Time.unscaledDeltaTime * 6f);
         if (busy || titleScene && GameSession.Active != null && GameSession.Active.IsLoading) return;
         var kb = Keyboard.current;
         if (kb == null) return;
@@ -234,6 +263,7 @@ public sealed partial class RunMenus : MonoBehaviour
 
     private void Page(string id, string title, Sprite art, Action returnAction)
     {
+        bool transition = page != null;
         ClosePage();
         EnsureEvents();
         view = id;
@@ -241,7 +271,7 @@ public sealed partial class RunMenus : MonoBehaviour
         page = BossHud.Rect(root, id, Vector2.zero, Vector2.zero, Vector2.zero);
         page.anchorMax = Vector2.one;
         reveal = page.gameObject.AddComponent<CanvasGroup>();
-        reveal.alpha = 0;
+        reveal.alpha = 1f;
         var backdrop = Box(page, "Backdrop", Vector2.zero, Vector2.zero, art != null ? Color.white : new Color32(13, 12, 22, 225), Vector2.zero);
         backdrop.anchorMax = Vector2.one;
         if (art != null)
@@ -257,6 +287,7 @@ public sealed partial class RunMenus : MonoBehaviour
             Box(plate, "Top Brass Rule", new Vector2(278, 1), new Vector2(0, 57), Gold);
             TextAt(plate, "Page Title", new Vector2(286, 19), new Vector2(0, 68), 13, Bone, UiTextRole.Title).text = title;
         }
+        if (pageTransitionVeil != null) pageTransitionVeil.alpha = transition ? 1f : 0f;
     }
 
     private void Slots(bool create)
@@ -321,7 +352,7 @@ public sealed partial class RunMenus : MonoBehaviour
             yield return null;
         }
         Time.timeScale = 1;
-        AudioListener.volume = GameOptions.Master;
+        pendingMenuSceneReveal = true;
         yield return SceneManager.LoadSceneAsync(scene);
     }
 
@@ -449,7 +480,7 @@ public sealed partial class RunMenus : MonoBehaviour
             if (index < 0) return;
             selection = index;
             if (Time.unscaledTime >= nextFocusCue)
-            { Feedback(0.12f); nextFocusCue = Time.unscaledTime + 0.07f; }
+            { Feedback(hover, 0.12f); nextFocusCue = Time.unscaledTime + 0.07f; }
         });
         button.onClick.AddListener(() =>
         {
@@ -462,7 +493,10 @@ public sealed partial class RunMenus : MonoBehaviour
     }
 
     private void Feedback(float gain)
-    { if (click != null && menuAudio != null) menuAudio.PlayOneShot(click, GameOptions.Sfx(gain)); }
+    { Feedback(click, gain); }
+
+    private void Feedback(AudioClip cue, float gain)
+    { if (cue != null && menuAudio != null) menuAudio.PlayOneShot(cue, GameOptions.Sfx(gain)); }
 
     private void OnDestroy()
     {
